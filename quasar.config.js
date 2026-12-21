@@ -59,8 +59,14 @@ module.exports = configure(function (ctx) {
 
             vueRouterMode: 'history', // available values: 'hash', 'history'
             env: {
+                // Dev uses a RELATIVE base URL on purpose: it resolves against
+                // whatever origin serves the page (localhost:8080, a LAN IP, an
+                // ngrok URL) and `devServer.proxy` below forwards it to Laravel.
+                // An absolute http://localhost:8989 would point at the *visitor's*
+                // machine as soon as the page is opened from anywhere else — and
+                // would be blocked as mixed content over an https tunnel.
                 API_URL: ctx.dev
-                    ? 'http://localhost:8989/api/'
+                    ? '/api/'
                     : process.env.API_URL
             }
             // vueRouterBase,
@@ -87,9 +93,49 @@ module.exports = configure(function (ctx) {
         },
 
         // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#devServer
+        // Everything here is handed straight to Vite's `server` config.
         devServer: {
             port: 8080,
-            open: true // opens browser window automatically
+            open: true, // opens browser window automatically
+
+            // Bind all interfaces, not just loopback, so the dev server can also be
+            // reached from another device on the LAN. Spelled out instead of
+            // `host: true`, which @quasar/app-vite v1 prints (and auto-opens) as the
+            // bogus "http://true:8080".
+            host: '0.0.0.0',
+
+            // Vite >= 5.4.12 rejects requests carrying an unknown Host header
+            // (DNS-rebinding protection). Vite 2 — what @quasar/app-vite v1 ships —
+            // has no such check, so this is inert today and keeps the tunnel working
+            // after an upgrade. Wildcards, never a fixed subdomain: `ngrok http`
+            // mints a new one on every run.
+            allowedHosts: ['.ngrok-free.app', '.ngrok.app'],
+
+            // Single-tunnel setup — see backend-noxus/docs/playbooks/expose-with-ngrok.md.
+            // Only port 8080 is ever exposed; everything the browser fetches is
+            // same-origin, so there is no CORS and no mixed content to configure.
+            // Both rules use the object form on purpose: Vite's string shorthand
+            // (`'/api': 'http://...'`) silently forces `changeOrigin: true`, which
+            // overwrites the incoming Host header with the target's — that breaks
+            // MinIO's SigV4 check (below) and would send Laravel's redirects to
+            // localhost:8989, i.e. to the visitor's own machine.
+            proxy: {
+                // Laravel API (nginx container on 8989). nginx has no server_name
+                // to match, so forwarding the original Host is safe.
+                '/api': {
+                    target: 'http://localhost:8989',
+                    changeOrigin: false
+                },
+
+                // MinIO presigned photo/document links. They are path-style
+                // (/<bucket>/<key>?X-Amz-...) and SigV4 signs both the request path
+                // and the Host header, so both must reach MinIO untouched: no
+                // rewrite, and Host preserved. The prefix is AWS_BUCKET (backend .env).
+                '/noxus-animals': {
+                    target: 'http://localhost:9000',
+                    changeOrigin: false
+                }
+            }
         },
 
         // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#framework
@@ -198,7 +244,7 @@ module.exports = configure(function (ctx) {
             builder: {
                 // https://www.electron.build/configuration/configuration
 
-                appId: 'Noxus'
+                appId: 'AbrigoHub'
             }
         },
 

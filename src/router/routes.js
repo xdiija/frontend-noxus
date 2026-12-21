@@ -24,6 +24,7 @@ const routes = [
             {
                 path: 'users-form/:id?',
                 name: 'usersForm',
+                meta: { resource: 'users' },
                 component: () => import('src/pages/UsersForm.vue')
             },
             {
@@ -34,6 +35,7 @@ const routes = [
             {
                 path: 'roles-form/:id?',
                 name: 'rolesForm',
+                meta: { resource: 'roles' },
                 component: () => import('src/pages/RolesForm.vue')
             },
             {
@@ -44,103 +46,183 @@ const routes = [
             {
                 path: 'menus-form/:id?',
                 name: 'menusForm',
+                meta: { resource: 'menus' },
                 component: () => import('src/pages/MenusForm.vue')
             },
+            // Organizations (tenant management) — Noxus-only menu (exclusive_noxus)
             {
-                path: 'accounts',
-                name: 'accounts',
-                component: () => import('src/pages/AccountsPage.vue')
+                path: 'organizations',
+                name: 'organizations',
+                component: () => import('src/pages/OrganizationsPage.vue')
             },
             {
-                path: 'accounts-form/:id?',
-                name: 'accountsForm',
-                component: () => import('src/pages/AccountsForm.vue')
+                path: 'organizations-form/:id?',
+                name: 'organizationsForm',
+                meta: { resource: 'organizations' },
+                component: () => import('src/pages/OrganizationsForm.vue')
+            },
+            // Shelter module — animals (Module 2)
+            {
+                path: 'animals',
+                name: 'animals',
+                component: () => import('src/pages/AnimalsPage.vue')
             },
             {
-                path: 'customers',
-                name: 'customers',
-                component: () => import('src/pages/CustomersPage.vue')
+                path: 'animals-form/:id?',
+                name: 'animalsForm',
+                meta: { resource: 'animals' },
+                component: () => import('src/pages/AnimalsForm.vue')
+            },
+            // Shelter module — adoptions (Module 3)
+            {
+                path: 'adopters',
+                name: 'adopters',
+                component: () => import('src/pages/AdoptersPage.vue')
             },
             {
-                path: 'customers-form/:id?',
-                name: 'customersForm',
-                component: () => import('src/pages/CustomersForm.vue')
+                path: 'adopters-form/:id?',
+                name: 'adoptersForm',
+                meta: { resource: 'adopters' },
+                component: () => import('src/pages/AdoptersForm.vue')
             },
             {
-                path: 'suppliers',
-                name: 'suppliers',
-                component: () => import('src/pages/SuppliersPage.vue')
+                path: 'adoptions',
+                name: 'adoptions',
+                component: () => import('src/pages/AdoptionsPage.vue')
             },
             {
-                path: 'suppliers-form/:id?',
-                name: 'suppliersForm',
-                component: () => import('src/pages/SuppliersForm.vue')
+                path: 'adoptions-form/:id?',
+                name: 'adoptionsForm',
+                meta: { resource: 'adoptions' },
+                component: () => import('src/pages/AdoptionsForm.vue')
+            },
+            // Shelter module — fostering & volunteers (Module 5)
+            {
+                path: 'foster-homes',
+                name: 'fosterHomes',
+                component: () => import('src/pages/FosterHomesPage.vue')
             },
             {
-                path: 'payment-methods',
-                name: 'paymentMethods',
-                component: () => import('src/pages/PaymentMethodsPage.vue')
+                path: 'foster-homes-form/:id?',
+                name: 'fosterHomesForm',
+                meta: { resource: 'foster-homes' },
+                component: () => import('src/pages/FosterHomesForm.vue')
             },
             {
-                path: 'payment-methods-form/:id?',
-                name: 'paymentMethodsForm',
-                component: () => import('src/pages/PaymentMethodsForm.vue')
+                path: 'volunteers',
+                name: 'volunteers',
+                component: () => import('src/pages/VolunteersPage.vue')
             },
             {
-                path: 'transaction-categories',
-                name: 'transactionCategories',
-                component: () => import('src/pages/TransactionCategoriesPage.vue')
+                path: 'volunteers-form/:id?',
+                name: 'volunteersForm',
+                meta: { resource: 'volunteers' },
+                component: () => import('src/pages/VolunteersForm.vue')
+            },
+            // Shelter module — kennels (Module 8)
+            {
+                path: 'kennels',
+                name: 'kennels',
+                component: () => import('src/pages/KennelsPage.vue')
             },
             {
-                path: 'transaction-categories-form/:id?',
-                name: 'transactionCategoriesForm',
-                component: () => import('src/pages/TransactionCategoriesForm.vue')
+                path: 'kennels-form/:id?',
+                name: 'kennelsForm',
+                meta: { resource: 'kennels' },
+                component: () => import('src/pages/KennelsForm.vue')
+            },
+            // Shelter module — finance (Module 6)
+            {
+                path: 'donors',
+                name: 'donors',
+                component: () => import('src/pages/DonorsPage.vue')
             },
             {
-                path: 'cost-centers',
-                name: 'costCenters',
-                component: () => import('src/pages/CostCentersPage.vue')
+                path: 'donors-form/:id?',
+                name: 'donorsForm',
+                meta: { resource: 'donors' },
+                component: () => import('src/pages/DonorsForm.vue')
             },
             {
-                path: 'cost-centers-form/:id?',
-                name: 'costCentersForm',
-                component: () => import('src/pages/CostCentersForm.vue')
+                path: 'donations',
+                name: 'donations',
+                component: () => import('src/pages/DonationsPage.vue')
             },
             {
-                path: 'transactions',
-                name: 'transactions',
-                component: () => import('src/pages/TransactionsPage.vue')
+                path: 'donations-form/:id?',
+                name: 'donationsForm',
+                meta: { resource: 'donations' },
+                component: () => import('src/pages/DonationsForm.vue')
             },
             {
-                path: 'transactions-form-expense/:id?',
-                name: 'transactionsFormExpense',
-                component: () => import('src/pages/TransactionsFormExpense.vue')
+                path: 'expenses',
+                name: 'expenses',
+                component: () => import('src/pages/ExpensesPage.vue')
             },
             {
-                path: 'transactions-form-income/:id?',
-                name: 'transactionsFormIncome',
-                component: () => import('src/pages/TransactionsFormIncome.vue')
+                path: 'expenses-form/:id?',
+                name: 'expensesForm',
+                meta: { resource: 'expenses' },
+                component: () => import('src/pages/ExpensesForm.vue')
+            },
+            // Shelter module — animal reference data (Module 1 lookups)
+            {
+                path: 'breeds',
+                name: 'breeds',
+                component: () => import('src/pages/BreedsPage.vue')
             },
             {
-                path: 'transactions-form-transfer/:id?',
-                name: 'transactionsFormTransfer',
-                component: () => import('src/pages/TransactionsFormTransfer.vue')
+                path: 'breeds-form/:id?',
+                name: 'breedsForm',
+                meta: { resource: 'breeds' },
+                component: () => import('src/pages/BreedsForm.vue')
             },
             {
-                path: 'payments',
-                name: 'payments',
-                component: () => import('src/pages/PaymentsPage.vue')
+                path: 'animal-sizes',
+                name: 'animalSizes',
+                component: () => import('src/pages/AnimalSizesPage.vue')
             },
             {
-                path: 'banks',
-                name: 'banks',
-                component: () => import('src/pages/BanksPage.vue')
+                path: 'animal-sizes-form/:id?',
+                name: 'animalSizesForm',
+                meta: { resource: 'animal-sizes' },
+                component: () => import('src/pages/AnimalSizesForm.vue')
             },
             {
-                path: 'banks-form/:id?',
-                name: 'banksForm',
-                component: () => import('src/pages/BanksForm.vue')
+                path: 'animal-statuses',
+                name: 'animalStatuses',
+                component: () => import('src/pages/AnimalStatusesPage.vue')
             },
+            {
+                path: 'animal-statuses-form/:id?',
+                name: 'animalStatusesForm',
+                meta: { resource: 'animal-statuses' },
+                component: () => import('src/pages/AnimalStatusesForm.vue')
+            },
+            {
+                path: 'tags',
+                name: 'tags',
+                component: () => import('src/pages/TagsPage.vue')
+            },
+            {
+                path: 'tags-form/:id?',
+                name: 'tagsForm',
+                meta: { resource: 'tags' },
+                component: () => import('src/pages/TagsForm.vue')
+            },
+            // Shelter module — cross-cutting / system (Module 7). Both are
+            // list-only: documents create/edit happen in dialogs, the audit
+            // trail is read-only.
+            {
+                path: 'documents',
+                name: 'documents',
+                component: () => import('src/pages/DocumentsPage.vue')
+            },
+            {
+                path: 'audit-logs',
+                name: 'auditLogs',
+                component: () => import('src/pages/AuditLogsPage.vue')
+            }
         ]
     },
     {

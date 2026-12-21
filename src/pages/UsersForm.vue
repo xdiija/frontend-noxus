@@ -30,13 +30,12 @@
                 label="Perfil"
                 class="col-md-6 col-xs-12"
                 outlined
-                v-model="form.roles"
+                v-model="form.role"
                 :options="roles"
                 option-label="name"
                 option-value="id"
                 emit-value
                 map-options
-                multiple
                 :rules="[val => !!val || 'Campo Obrigatório!']"
             />
             <q-select
@@ -45,7 +44,6 @@
                 outlined
                 v-model="form.status"
                 :options="activeInactive"
-                option-label="name"
                 emit-value
                 map-options
                 :rules="[val => !!val || 'Campo Obrigatório!']"
@@ -114,7 +112,7 @@ import rolesService from 'src/services/rolesService'
 import { useRouter, useRoute } from 'vue-router'
 import ViewHeader from 'components/ViewHeader.vue'
 import notifications from '../utils/notifications'
-import { activeInactive } from 'src/constants/statusOptions';
+import { activeInactive, STATUS } from 'src/constants/statusOptions';
 
 const headerProps = {
     title: '',
@@ -139,8 +137,8 @@ export default defineComponent({
         const form = ref({
             isPwd: true,
             name: null,
-            status: null,
-            roles: [],
+            status: STATUS.ACTIVE,
+            role: null,
             email: null,
             password: null,
             password_confirm: null
@@ -184,8 +182,9 @@ export default defineComponent({
             try {
                 const { data } = await getByID(id)
                 const userData = data.data;
-                userData.roles = userData.roles.map(role => role.id)
-                Object.assign(form.value, data.data)
+                userData.status = userData.status?.id
+                Object.assign(form.value, userData)
+                form.value.role = userData.role?.id ?? null
             } catch (error) {
                 notifyError(error.response.data.message)
                 router.push({ name: 'users' })
@@ -221,9 +220,9 @@ export default defineComponent({
         const makePayload = () => {                      
             const payload = {
                 name: form.value.name,
-                roles: form.value.roles,
+                role: form.value.role,
                 email: form.value.email,
-                status: form.value.status.id
+                status: form.value.status
             }            
             if (form.value.password) { payload.password = form.value.password }
             return payload
