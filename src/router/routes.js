@@ -49,28 +49,6 @@ const routes = [
                 meta: { resource: 'menus' },
                 component: () => import('src/pages/MenusForm.vue')
             },
-            {
-                path: 'customers',
-                name: 'customers',
-                component: () => import('src/pages/CustomersPage.vue')
-            },
-            {
-                path: 'customers-form/:id?',
-                name: 'customersForm',
-                meta: { resource: 'customers' },
-                component: () => import('src/pages/CustomersForm.vue')
-            },
-            {
-                path: 'suppliers',
-                name: 'suppliers',
-                component: () => import('src/pages/SuppliersPage.vue')
-            },
-            {
-                path: 'suppliers-form/:id?',
-                name: 'suppliersForm',
-                meta: { resource: 'suppliers' },
-                component: () => import('src/pages/SuppliersForm.vue')
-            },
             // Organizations (tenant management) — Noxus-only menu (exclusive_noxus)
             {
                 path: 'organizations',

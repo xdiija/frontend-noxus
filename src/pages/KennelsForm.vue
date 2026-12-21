@@ -23,7 +23,6 @@
                 type="number"
                 min="1"
                 class="col-md-2 col-xs-12"
-                hint="Máximo de animais ao mesmo tempo"
                 :rules="[ val => val >= 1 || 'Mínimo 1!']"
             />
             <q-select
@@ -134,7 +133,7 @@
                             use-input
                             input-debounce="300"
                             label="Animal"
-                            class="col-md-4 col-xs-12"
+                            class="col-md-3 col-xs-12"
                             @filter="filterAnimals"
                         />
                         <q-input
@@ -161,7 +160,7 @@
                             outlined dense
                             v-model="newStay.reason"
                             label="Motivo (Opcional)"
-                            class="col-md-3 col-xs-12"
+                            class="col-md-4 col-xs-12"
                         />
                         <div class="col-md-2 col-xs-12">
                             <q-btn
@@ -169,7 +168,7 @@
                                 color="primary"
                                 icon="add"
                                 dense
-                                class="q-mt-xs"
+                                class="q-mt-xs q-pr-md"
                                 :loading="savingStay"
                                 @click="addStay"
                             />
