@@ -138,6 +138,7 @@ import ViewHeader from 'components/ViewHeader.vue'
 import SelectNotesDialog from 'components/SelectNotesDialog.vue'
 import AnimalGalleryDialog from 'components/AnimalGalleryDialog.vue'
 import notifications from '../utils/notifications'
+import { notifyApiError } from 'src/utils/apiErrors'
 import usePermissions from 'src/composables/usePermissions'
 
 const headerProps = {
@@ -283,7 +284,7 @@ export default defineComponent({
                     notifySuccess('Status alterado com sucesso!')
                     await getAnimals()
                 } catch (error) {
-                    notifyError('Erro ao alterar status do animal.')
+                    notifyApiError(error, 'Erro ao alterar status do animal.')
                 }
             })
         }

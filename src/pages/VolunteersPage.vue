@@ -28,12 +28,12 @@
                 <q-td :props="props" class="q-gutter-sm">
                     <q-btn
                         v-if="canUpdate('volunteers')"
-                        :icon="props.row.status.name === 'Ativo' ? 'toggle_on' : 'toggle_off'"
-                        :color="props.row.status.name === 'Ativo' ? 'positive' : 'negative'"
+                        :icon="isActive(props.row.status) ? 'toggle_on' : 'toggle_off'"
+                        :color="isActive(props.row.status) ? 'positive' : 'negative'"
                         dense size="sm"
                         @click="handleChangeStatus(props.row.id)">
                         <q-tooltip class="bg-accent">
-                            {{ props.row.status.name === 'Ativo' ? 'Inativar' : 'Ativar' }}
+                            {{ isActive(props.row.status) ? 'Inativar' : 'Ativar' }}
                         </q-tooltip>
                     </q-btn>
                     <q-btn
@@ -67,6 +67,8 @@ import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
 import ViewHeader from 'components/ViewHeader.vue'
 import notifications from '../utils/notifications'
+import { isActive } from 'src/constants/statusOptions'
+import { notifyApiError } from 'src/utils/apiErrors'
 import usePermissions from 'src/composables/usePermissions'
 import mask from '../utils/mask'
 
@@ -148,7 +150,7 @@ export default defineComponent({
                     notifySuccess('Status alterado com sucesso!')
                     await getVolunteers()
                 } catch (error) {
-                    notifyError('Erro ao alterar status do voluntário!')
+                    notifyApiError(error, 'Erro ao alterar status do voluntário!')
                 }
             })
         }
@@ -176,6 +178,7 @@ export default defineComponent({
         }
 
         return {
+            isActive,
             headerProps,
             rows,
             columns,

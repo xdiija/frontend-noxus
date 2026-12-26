@@ -107,6 +107,7 @@ import usersService from 'src/services/usersService'
 import { useRouter } from 'vue-router'
 import ViewHeader from 'components/ViewHeader.vue'
 import notifications from '../utils/notifications'
+import { notifyApiError } from 'src/utils/apiErrors'
 
 const headerProps = {
     title: 'Minha Conta'
@@ -122,7 +123,7 @@ export default defineComponent({
     setup (props) {
         const router = useRouter()
         const { update } = usersService()
-        const { notifySuccess, notifyError } = notifications()
+        const { notifySuccess } = notifications()
 
         const form = ref({
             isPwd: true,
@@ -158,9 +159,7 @@ export default defineComponent({
                 notifySuccess('Senha alterada com sucesso!')
                 router.push({ name: 'home' })
             } catch (error) {
-                const errors = error.response?.data?.errors
-                if (errors) Object.keys(errors).forEach(key => notifyError(errors[key]))
-                else notifyError(error.response?.data?.message || 'Erro ao alterar a senha!')
+                notifyApiError(error, 'Erro ao alterar a senha!')
             }
         }
 

@@ -40,13 +40,13 @@
                 <q-td :props="props" class="q-gutter-sm">
                     <q-btn
                         v-if="canUpdate('users')"
-                        :icon="props.row.status.name === 'Ativo' ? 'toggle_on' : 'toggle_off'"
-                        :color="props.row.status.name === 'Ativo' ? 'positive' : 'negative'"
+                        :icon="isActive(props.row.status) ? 'toggle_on' : 'toggle_off'"
+                        :color="isActive(props.row.status) ? 'positive' : 'negative'"
                         dense size="sm"
                         @click="handleChangeStatus(props.row.id)"
                     >
                         <q-tooltip class="bg-accent">
-                            {{ props.row.status.name === 'Ativo' ? 'Inativar' : 'Ativar' }}
+                            {{ isActive(props.row.status) ? 'Inativar' : 'Ativar' }}
                         </q-tooltip>
                     </q-btn>
                     <q-btn
@@ -81,6 +81,8 @@ import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
 import ViewHeader from 'components/ViewHeader.vue'
 import notifications from '../utils/notifications'
+import { isActive } from 'src/constants/statusOptions'
+import { notifyApiError } from 'src/utils/apiErrors'
 import usePermissions from 'src/composables/usePermissions'
 
 const headerProps = {
@@ -193,30 +195,28 @@ export default defineComponent({
 
         const handleChangeStatus = async (id) => {
 
-            try {
-                $q.dialog({
-                    title: 'Confirmação',
-                    message: 'Deseja realmente alterar o status do usuário?',
-                    cancel: {
-                        label: 'Cancelar',
-                        color: 'primary',
-                        outline: true
-                    },
-                    ok: {
-                        label: 'Confirmar',
-                        color: 'primary'
-                    },
-                    persistent: true
-                }).onOk(async () => {
+            $q.dialog({
+                title: 'Confirmação',
+                message: 'Deseja realmente alterar o status do usuário?',
+                cancel: {
+                    label: 'Cancelar',
+                    color: 'primary',
+                    outline: true
+                },
+                ok: {
+                    label: 'Confirmar',
+                    color: 'primary'
+                },
+                persistent: true
+            }).onOk(async () => {
+                try {
                     await changeStatus(id)
                     notifySuccess('Status alterado com sucesso!')
                     await getUsers()
-                })
-            } catch (error) {
-                Object.keys(error.response.data.errors).forEach(key => {
-                    notifyError(error.response.data.errors[key])
-                })
-            }
+                } catch (error) {
+                    notifyApiError(error, 'Erro ao alterar o status do usuário!')
+                }
+            })
         }
 
         const handleEditUser = (id) => {
@@ -261,6 +261,7 @@ export default defineComponent({
         }
 
         return {
+            isActive,
             headerProps,
             rows,
             columns,

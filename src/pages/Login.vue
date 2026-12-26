@@ -53,6 +53,7 @@
 <script>
 import authService from 'src/services/authService'
 import notifications from '../utils/notifications'
+import { loginErrorMessage } from 'src/utils/apiErrors'
 
 export default {
     name: 'LoginPage',
@@ -77,18 +78,8 @@ export default {
                 setPermissions(data.permissions)
                 this.$router.push({ name: 'home' })
             } catch (error) {
-                if (error.code === 'ERR_NETWORK') {
-                    notifyError('Erro de conexão com o servidor. Tente novamente mais tarde.')
-                } else if (error.response && error.response.status === 401) {
-                    if (error.response.data?.error === 'inactive_user') {
-                        notifyError('Usuário inativo. Contate o administrador.')
-                    } else {
-                        notifyError('Email ou senha incorretos.')
-                    }
-                } else {
-                    console.error(error)
-                    notifyError('Erro ao efetuar login. Tente novamente.')
-                }
+                if (error.response && error.response.status !== 401) console.error(error)
+                notifyError(loginErrorMessage(error))
             }
         }
     }

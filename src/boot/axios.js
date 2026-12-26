@@ -1,6 +1,6 @@
 import { boot } from 'quasar/wrappers'
 import axios from 'axios'
-import notifications from 'src/utils/notifications'
+import { handleForbidden } from 'src/utils/apiErrors'
 
 const api = axios.create({
     baseURL: process.env.API_URL,
@@ -15,15 +15,7 @@ export default boot(({ app, router }) => {
         response => response,
         error => {
             if (error.response && error.response.status === 403) {
-                const { notifyError } = notifications()
-                notifyError(
-                    error.response.data?.error ||
-                    'Você não tem permissão para acessar este conteúdo.'
-                )
-
-                if (router.currentRoute.value.name !== 'home') {
-                    router.push({ name: 'home' })
-                }
+                handleForbidden(error, router)
             }
             return Promise.reject(error)
         }
