@@ -11,7 +11,7 @@
   Where: `package.json` (devDependency `vitest`, script `test`), `vitest.config.js`, `src/utils/apiErrors.js`, `test/unit/apiErrors.test.js`, `src/pages/{Roles,Users,Menus}Page.vue` (`try/catch` dentro do `onOk`)
 - [x] **S2** `isActive` nas 4 páginas, e Voluntários e Animais no helper - FSTS-01, FSTS-02
   Where: `src/constants/statusOptions.js`, `test/unit/statusOptions.test.js`, `src/pages/{Users,Menus,Roles,Volunteers,Animals}Page.vue`
-- [ ] **S3** Formulário de voluntário com `1`/`2` - FSTS-03, FSTS-04
+- [x] **S3** Formulário de voluntário com `1`/`2` - FSTS-03, FSTS-04
   Where: `src/constants/statusOptions.js` (`toStatusId`, `isActive`), `src/pages/VolunteersForm.vue`, `test/unit/statusOptions.test.js`
 - [ ] **S4** 403, login e troca de senha no formato novo - FERR-06, FERR-07, FERR-08
   Where: `src/utils/apiErrors.js` (`forbiddenMessage`, `loginErrorMessage`), `src/boot/axios.js`, `src/pages/Login.vue`, `src/pages/MyAccount.vue`, `test/unit/apiErrors.test.js`

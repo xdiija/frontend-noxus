@@ -61,6 +61,7 @@ import volunteersService from 'src/services/volunteersService'
 import { useRouter, useRoute } from 'vue-router'
 import ViewHeader from 'components/ViewHeader.vue'
 import notifications from '../utils/notifications'
+import { isActive, toStatusId } from 'src/constants/statusOptions'
 import mask from '../utils/mask'
 
 const listRoute = 'volunteers'
@@ -110,7 +111,7 @@ export default defineComponent({
                     phone: phoneMask(volunteer.phone),
                     email: volunteer.email ?? '',
                     role: volunteer.role ?? '',
-                    status: volunteer.status?.id === 1
+                    status: isActive(volunteer.status)
                 }
             } catch (error) {
                 notifyError(error.response?.data?.message || 'Erro ao carregar voluntário!')
@@ -123,7 +124,7 @@ export default defineComponent({
             phone: unMask(form.value.phone) || null,
             email: form.value.email || null,
             role: form.value.role || null,
-            status: form.value.status
+            status: toStatusId(form.value.status)
         })
 
         const onSubmit = async () => {
