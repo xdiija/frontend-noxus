@@ -1,6 +1,6 @@
 # status-and-errors proofs
 
-**HEAD**: 8c70808
+**HEAD**: afc4cee
 **Tree**: clean
 **Shell**: /usr/bin/bash -o pipefail
 **Result**: 18 pass, 0 fail
@@ -42,8 +42,8 @@
 
  Test Files  2 passed (2)
       Tests  13 passed (13)
-   Start at  10:12:21
-   Duration  678ms (transform 123ms, setup 0ms, collect 134ms, tests 20ms, environment 1ms, prepare 282ms)
+   Start at  10:15:27
+   Duration  633ms (transform 74ms, setup 1ms, collect 102ms, tests 16ms, environment 1ms, prepare 242ms)
 
 The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
 ```
