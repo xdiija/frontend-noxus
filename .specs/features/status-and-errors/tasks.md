@@ -13,7 +13,7 @@
   Where: `src/constants/statusOptions.js`, `test/unit/statusOptions.test.js`, `src/pages/{Users,Menus,Roles,Volunteers,Animals}Page.vue`
 - [x] **S3** Formulário de voluntário com `1`/`2` - FSTS-03, FSTS-04
   Where: `src/constants/statusOptions.js` (`toStatusId`, `isActive`), `src/pages/VolunteersForm.vue`, `test/unit/statusOptions.test.js`
-- [ ] **S4** 403, login e troca de senha no formato novo - FERR-06, FERR-07, FERR-08
+- [x] **S4** 403, login e troca de senha no formato novo - FERR-06, FERR-07, FERR-08
   Where: `src/utils/apiErrors.js` (`forbiddenMessage`, `loginErrorMessage`), `src/boot/axios.js`, `src/pages/Login.vue`, `src/pages/MyAccount.vue`, `test/unit/apiErrors.test.js`
 
 ## Checks

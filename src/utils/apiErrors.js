@@ -29,3 +29,31 @@ export const notifyApiError = (error, fallback) => {
     const { notifyError } = notifications()
     apiErrorMessages(error, fallback).forEach(message => notifyError(message))
 }
+
+export const FORBIDDEN_FALLBACK = 'Você não tem permissão para acessar este conteúdo.'
+
+/**
+ * 403 = autenticado, mas sem permissão (ex.: URL digitada direto). Avisa com
+ * a mensagem do backend e volta para a home, sem deslogar.
+ */
+export const handleForbidden = (error, router) => {
+    const { notifyError } = notifications()
+    notifyError(error.response?.data?.message || FORBIDDEN_FALLBACK)
+
+    if (router.currentRoute.value.name !== 'home') {
+        router.push({ name: 'home' })
+    }
+}
+
+/** A mensagem a mostrar quando o login falha. */
+export const loginErrorMessage = (error) => {
+    if (!error?.response) return NETWORK_ERROR_MESSAGE
+
+    if (error.response.status === 401) {
+        return error.response.data?.code === 'inactive_user'
+            ? 'Usuário inativo. Contate o administrador.'
+            : 'Email ou senha incorretos.'
+    }
+
+    return 'Erro ao efetuar login. Tente novamente.'
+}

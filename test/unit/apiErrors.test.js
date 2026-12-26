@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { notifyApiError } from 'src/utils/apiErrors'
+import { notifyApiError, handleForbidden, loginErrorMessage } from 'src/utils/apiErrors'
 
 const { notifyError } = vi.hoisted(() => ({ notifyError: vi.fn() }))
 vi.mock('src/utils/notifications', () => ({
@@ -55,5 +55,42 @@ describe('notifyApiError', () => {
         notifyApiError(httpError(502, undefined), 'Erro ao alterar status!')
 
         expect(shown()).toEqual(['Erro ao alterar status!', 'Erro ao alterar status!'])
+    })
+})
+
+describe('handleForbidden', () => {
+    beforeEach(() => notifyError.mockClear())
+
+    const routerAt = (name) => ({ currentRoute: { value: { name } }, push: vi.fn() })
+
+    it('FERR-06 mostra a message do 403 e leva para a home', () => {
+        const router = routerAt('users')
+
+        handleForbidden(httpError(403, { message: 'Usuário sem permissão para acessar este recurso!' }), router)
+
+        expect(shown()).toEqual(['Usuário sem permissão para acessar este recurso!'])
+        expect(router.push).toHaveBeenCalledWith({ name: 'home' })
+    })
+
+    it('FERR-06 usa o texto padrão quando o 403 vem sem message e não navega se já está na home', () => {
+        const router = routerAt('home')
+
+        handleForbidden(httpError(403, {}), router)
+
+        expect(shown()).toEqual(['Você não tem permissão para acessar este conteúdo.'])
+        expect(router.push).not.toHaveBeenCalled()
+    })
+})
+
+describe('loginErrorMessage', () => {
+    it('FERR-07 avisa usuário inativo quando o 401 traz code inactive_user', () => {
+        expect(loginErrorMessage(httpError(401, { message: 'Usuário inativo.', code: 'inactive_user' })))
+            .toBe('Usuário inativo. Contate o administrador.')
+    })
+
+    it('FERR-07 avisa email ou senha incorretos nos outros 401', () => {
+        expect(loginErrorMessage(httpError(401, { message: 'Email ou senha incorretos.' })))
+            .toBe('Email ou senha incorretos.')
+        expect(loginErrorMessage(httpError(401, {}))).toBe('Email ou senha incorretos.')
     })
 })
