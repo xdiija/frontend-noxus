@@ -19,13 +19,13 @@
 ## Checks
 
 **C1** - Perfis: inativar um perfil com usuários vinculados mostra "Não é possível inativar um perfil com usuários vinculados." e a lista não muda (FSTS-02)
-Proof: manual - user: "ok funciona" (2026-12-26; agentes não testam no browser, AGENTS.md da raiz)
+Proof: walk - testado pelo usuário: "ok funciona" (agentes não testam no browser, AGENTS.md da raiz)
 
 **C2** - Voluntários: inativar mostra "Inativo" na coluna e o botão passa a "Ativar"; salvar o formulário com o toggle desligado mantém "Inativo" (FSTS-01, FSTS-03)
-Proof: manual - user: "ok funciona" (2026-12-26; agentes não testam no browser, AGENTS.md da raiz)
+Proof: walk - testado pelo usuário: "ok funciona" (agentes não testam no browser, AGENTS.md da raiz)
 
 **C3** - Minha Conta: senha antiga errada mostra "Senha antiga incorreta!" (FERR-08)
-Proof: manual - user: "ok funciona" (2026-12-26; agentes não testam no browser, AGENTS.md da raiz)
+Proof: walk - testado pelo usuário: "ok funciona" (agentes não testam no browser, AGENTS.md da raiz)
 
 ## Handoff
 
