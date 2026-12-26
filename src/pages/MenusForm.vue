@@ -106,9 +106,9 @@ import menusService from 'src/services/menusService'
 import { useRouter, useRoute } from 'vue-router'
 import ViewHeader from 'components/ViewHeader.vue'
 import notifications from '../utils/notifications'
-import { activeInactive, STATUS } from 'src/constants/statusOptions';
+import { activeInactive, STATUS } from 'src/constants/statusOptions'
 
-const listRoute = 'menus';
+const listRoute = 'menus'
 const headerProps = {
     title: '',
     btnIcon: 'format_list_numbered',
@@ -132,7 +132,7 @@ export default defineComponent({
         const form = ref({
             name: null,
             parent: null,
-            route: "",
+            route: '',
             exclusive_noxus: false,
             status: STATUS.ACTIVE
         })
@@ -140,9 +140,9 @@ export default defineComponent({
         const isEditMode = computed(() => !!route.params.id)
         headerProps.title = isEditMode.value ? 'Editar Menu' : 'Cadastrar Menu'
 
-        const isRouteReadonly = ref(true);
-        const isParentReadonly = ref(false);
-        const routeRules = ref([]);
+        const isRouteReadonly = ref(true)
+        const isParentReadonly = ref(false)
+        const routeRules = ref([])
 
         onMounted(async () => {
             if (route.params.id) {
@@ -157,23 +157,23 @@ export default defineComponent({
 
         const onParentChange = (value) => {
             if (value.id === null) {
-                form.value.route = "";
-                isRouteReadonly.value = true;
-                routeRules.value = [];
+                form.value.route = ''
+                isRouteReadonly.value = true
+                routeRules.value = []
             } else {
-                isRouteReadonly.value = false;
-                routeRules.value = [val => val && val.length > 0 || "Campo Obrigatório!"];
+                isRouteReadonly.value = false
+                routeRules.value = [val => (val && val.length > 0) || 'Campo Obrigatório!']
             }
-        };
+        }
 
         const getParentMenus = async () => {
             try {
-                const { data } = await list("/getactive")
+                const { data } = await list('/getactive')
                 parentMenus.value = data.data
-                parentMenus.value = [{ id: null, name: "Nenhum" }, ...data.data];
+                parentMenus.value = [{ id: null, name: 'Nenhum' }, ...data.data]
                 if (!isEditMode.value) {
-                    form.value.parent = "Nenhum";
-                }                
+                    form.value.parent = 'Nenhum'
+                }
             } catch (error) {
                 notifyError(error.response.data.message)
             }
@@ -182,18 +182,18 @@ export default defineComponent({
         const getMenu = async (id) => {
             try {
                 const { data } = await getByID(id)
-                const menuData = data.data;                
+                const menuData = data.data
                 form.value = {
                     ...menuData,
                     status: menuData.status?.id,
                     order: menuData.order.toString()
-                };
-                
+                }
+
                 if (!menuData.parent) {
-                    isRouteReadonly.value = true;
-                    isParentReadonly.value = true;
-                    form.value.parent = "Nenhum";
-                }                        
+                    isRouteReadonly.value = true
+                    isParentReadonly.value = true
+                    form.value.parent = 'Nenhum'
+                }
             } catch (error) {
                 notifyError(error.response.data.message)
                 router.push({ name: listRoute })

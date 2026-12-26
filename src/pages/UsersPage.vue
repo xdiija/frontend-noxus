@@ -106,13 +106,13 @@ export default defineComponent({
         const { notifySuccess, notifyError } = notifications()
         const router = useRouter()
         const rows = ref([])
-        const filter = ref('');
-        const loading = ref(false);
+        const filter = ref('')
+        const loading = ref(false)
         const pagination = ref({
             page: 1,
             rowsPerPage: 5,
             rowsNumber: 0
-        });
+        })
         const { list, changeStatus, destroy } = usersService()
         const { canUpdate, canCreate } = usePermissions()
         const columns = [
@@ -160,30 +160,30 @@ export default defineComponent({
         ]
 
         const onRequest = (params) => {
-            const { page, rowsPerPage } = params.pagination;
-            pagination.value.page = page;
-            pagination.value.rowsPerPage = rowsPerPage;
-            getUsers();
-        };
+            const { page, rowsPerPage } = params.pagination
+            pagination.value.page = page
+            pagination.value.rowsPerPage = rowsPerPage
+            getUsers()
+        }
 
         const getUsers = async () => {
-            loading.value = true;            
+            loading.value = true
             try {
                 const params = {
                     page: pagination.value.page,
                     per_page: pagination.value.rowsPerPage,
                     filter: filter.value
-                };
+                }
 
-                const { data } = await list("", params);
-                
-                rows.value = data.data;
-                pagination.value.rowsNumber = data.meta.total;
+                const { data } = await list('', params)
+
+                rows.value = data.data
+                pagination.value.rowsNumber = data.meta.total
             } catch (error) {
-                console.error(error);
-                notifyError('Erro ao carregar os usuários.');
+                console.error(error)
+                notifyError('Erro ao carregar os usuários.')
             } finally {
-                loading.value = false;
+                loading.value = false
             }
         }
 
@@ -192,19 +192,19 @@ export default defineComponent({
         })
 
         const handleChangeStatus = async (id) => {
-            
-            try {             
+
+            try {
                 $q.dialog({
                     title: 'Confirmação',
                     message: 'Deseja realmente alterar o status do usuário?',
                     cancel: {
                         label: 'Cancelar',
                         color: 'primary',
-                        outline: true 
+                        outline: true
                     },
                     ok: {
                         label: 'Confirmar',
-                        color: 'primary',
+                        color: 'primary'
                     },
                     persistent: true
                 }).onOk(async () => {
@@ -235,11 +235,11 @@ export default defineComponent({
                     cancel: {
                         label: 'Cancelar',
                         color: 'primary',
-                        outline: true 
+                        outline: true
                     },
                     ok: {
                         label: 'Confirmar',
-                        color: 'primary',
+                        color: 'primary'
                     },
                     persistent: true
                 }).onOk(async () => {

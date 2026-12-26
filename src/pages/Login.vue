@@ -76,18 +76,18 @@ export default {
                 setMenus(data.menus)
                 setPermissions(data.permissions)
                 this.$router.push({ name: 'home' })
-            } catch (error) {                
-                if(error.code == 'ERR_NETWORK'){
-                    notifyError("Erro de conexão com o servidor. Tente novamente mais tarde.")
-                }else if (error.response && error.response.status === 401) {
+            } catch (error) {
+                if (error.code === 'ERR_NETWORK') {
+                    notifyError('Erro de conexão com o servidor. Tente novamente mais tarde.')
+                } else if (error.response && error.response.status === 401) {
                     if (error.response.data?.error === 'inactive_user') {
-                        notifyError("Usuário inativo. Contate o administrador.")
+                        notifyError('Usuário inativo. Contate o administrador.')
                     } else {
-                        notifyError("Email ou senha incorretos.")
+                        notifyError('Email ou senha incorretos.')
                     }
                 } else {
                     console.error(error)
-                    notifyError("Erro ao efetuar login. Tente novamente.")
+                    notifyError('Erro ao efetuar login. Tente novamente.')
                 }
             }
         }

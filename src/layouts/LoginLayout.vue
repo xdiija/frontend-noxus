@@ -12,13 +12,13 @@
 <script>
 
 export default {
-  name: 'MainLayout',
+    name: 'MainLayout',
 
-  components: {
-  },
+    components: {
+    },
 
-  setup () {
-    return {}
-  }
+    setup () {
+        return {}
+    }
 }
 </script>
