@@ -112,7 +112,7 @@ import rolesService from 'src/services/rolesService'
 import { useRouter, useRoute } from 'vue-router'
 import ViewHeader from 'components/ViewHeader.vue'
 import notifications from '../utils/notifications'
-import { activeInactive, STATUS } from 'src/constants/statusOptions';
+import { activeInactive, STATUS } from 'src/constants/statusOptions'
 
 const headerProps = {
     title: '',
@@ -125,7 +125,7 @@ export default defineComponent({
     name: 'UsersForm',
     components: { ViewHeader },
     props: {
-        user: { type: Object, required: true}
+        user: { type: Object, required: true }
     },
     setup () {
         const router = useRouter()
@@ -171,7 +171,7 @@ export default defineComponent({
         const getRoles = async () => {
             try {
                 const { list } = rolesService()
-                const { data } = await list("/getactive")
+                const { data } = await list('/getactive')
                 roles.value = data.data
             } catch (error) {
                 notifyError(error.response.data.message)
@@ -181,7 +181,7 @@ export default defineComponent({
         const getUser = async (id) => {
             try {
                 const { data } = await getByID(id)
-                const userData = data.data;
+                const userData = data.data
                 userData.status = userData.status?.id
                 Object.assign(form.value, userData)
                 form.value.role = userData.role?.id ?? null
@@ -197,7 +197,7 @@ export default defineComponent({
                 notifySuccess('Usuário atualizado com sucesso!')
                 router.push({ name: 'users' })
             } catch (error) {
-                console.log(error);
+                console.log(error)
                 Object.keys(error.response.data.errors).forEach(key => {
                     notifyError(error.response.data.errors[key])
                 })
@@ -205,25 +205,25 @@ export default defineComponent({
         }
 
         const newUser = async () => {
-            
+
             try {
                 await post(makePayload())
                 notifySuccess('Usuário criado com sucesso!')
                 router.push({ name: 'users' })
-            } catch (error) {                
+            } catch (error) {
                 Object.keys(error.response.data.errors).forEach(key => {
                     notifyError(error.response.data.errors[key])
                 })
             }
         }
 
-        const makePayload = () => {                      
+        const makePayload = () => {
             const payload = {
                 name: form.value.name,
                 role: form.value.role,
                 email: form.value.email,
                 status: form.value.status
-            }            
+            }
             if (form.value.password) { payload.password = form.value.password }
             return payload
         }
@@ -235,7 +235,7 @@ export default defineComponent({
         return {
             form,
             onSubmit,
-     
+
             headerProps,
             passwordRules,
             passwordConfirmRules,

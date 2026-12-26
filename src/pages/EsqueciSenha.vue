@@ -29,13 +29,13 @@
 
 <script>
 export default {
-  name: 'PageIndex',
-  data () {
-    return {
-      email: ''
+    name: 'PageIndex',
+    data () {
+        return {
+            email: ''
+        }
+    },
+    methods: {
     }
-  },
-  methods: {
-  }
 }
 </script>

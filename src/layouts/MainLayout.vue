@@ -1,52 +1,52 @@
 <template>
-	<q-layout view="lHh Lpr lFf">
-    	<q-header elevated>
-      		<q-toolbar>
-				<q-btn
-					flat
-					dense
-					round
-					icon="menu"
-					aria-label="Menu"
-					@click="toggleLeftDrawer"
-				>
-					<q-tooltip class="bg-primary">Menus</q-tooltip>
+    <q-layout view="lHh Lpr lFf">
+        <q-header elevated>
+            <q-toolbar>
+                <q-btn
+                    flat
+                    dense
+                    round
+                    icon="menu"
+                    aria-label="Menu"
+                    @click="toggleLeftDrawer"
+                >
+                    <q-tooltip class="bg-primary">Menus</q-tooltip>
                 </q-btn>
-        		<q-space />
-				<q-toolbar-title class="row items-center no-wrap">
-					AbrigoHub <q-icon name="pets" class="q-ml-xs"/>
-				</q-toolbar-title>
-        		<q-space />
-				<div v-if="user?.name" class="q-mr-sm gt-xs">{{ user.name }}</div>
-				<q-btn
-					flat
-					dense
-					round
-					icon="account_circle"
-					@click="myAccount"
-				>
-					<q-tooltip class="bg-primary">Minha Conta</q-tooltip>
+                <q-space />
+                <q-toolbar-title class="row items-center no-wrap">
+                    AbrigoHub <q-icon name="pets" class="q-ml-xs"/>
+                </q-toolbar-title>
+                <q-space />
+                <div v-if="user?.name" class="q-mr-sm gt-xs">{{ user.name }}</div>
+                <q-btn
+                    flat
+                    dense
+                    round
+                    icon="account_circle"
+                    @click="myAccount"
+                >
+                    <q-tooltip class="bg-primary">Minha Conta</q-tooltip>
                 </q-btn>
 
-      		</q-toolbar>
-    	</q-header>
-    	<q-drawer v-model="leftDrawerOpen" bordered >
-      		<q-list>
-				<q-item-label header >
-					Menus
-				</q-item-label>
-				<EssentialLink
-					v-for="link in essentialLinks"
-					:key="link.title"
-					v-bind="link"
-					@link-click="handleLinkClick"
-				/>
-      		</q-list>
-    	</q-drawer>
-		<q-page-container>
-			<router-view :user="user"/>
-		</q-page-container>
-	</q-layout>
+            </q-toolbar>
+        </q-header>
+        <q-drawer v-model="leftDrawerOpen" bordered >
+            <q-list>
+                <q-item-label header >
+                    Menus
+                </q-item-label>
+                <EssentialLink
+                    v-for="link in essentialLinks"
+                    :key="link.title"
+                    v-bind="link"
+                    @link-click="handleLinkClick"
+                />
+            </q-list>
+        </q-drawer>
+        <q-page-container>
+            <router-view :user="user"/>
+        </q-page-container>
+    </q-layout>
 </template>
 
 <script>
@@ -67,57 +67,57 @@ export default defineComponent({
         const leftDrawerOpen = ref(true)
         const { post, getUser, getMenus, clearAuth } = authService('logout')
         const handleLinkClick = async (route) => {
-			if (route === '/logout' || route === '/login') {
-				try {
-					await post()
-				} catch (e) {
-					console.error('Failed to call backend logout', e)
-				}
-				clearAuth()
-				router.push({ name: 'login' })
-			}
+            if (route === '/logout' || route === '/login') {
+                try {
+                    await post()
+                } catch (e) {
+                    console.error('Failed to call backend logout', e)
+                }
+                clearAuth()
+                router.push({ name: 'login' })
+            }
         }
 
-    	const prepareMenus = () => {
-			const links = [
-				newLink({name: "Início", icon: "home", route: "/"}, 0)
-			]
-			const menus = getMenus();
-			
-			menus.forEach(menu => {
-	
-				const link = newLink(menu , 0)
+        const prepareMenus = () => {
+            const links = [
+                newLink({ name: 'Início', icon: 'home', route: '/' }, 0)
+            ]
+            const menus = getMenus()
 
-				;(menu.children || []).forEach(childMenu => {
-					const childLink = newLink(childMenu , 1)
-					link.children.push(childLink)
-				})
+            menus.forEach(menu => {
 
-				// Skip container menus (no route) that ended up with no visible children,
-				// otherwise EssentialLink renders a dead clickable item pointing nowhere.
-				if (!link.route && link.children.length === 0) {
-					return
-				}
+                const link = newLink(menu, 0)
 
-				links.push(link)
-			});
+                ;(menu.children || []).forEach(childMenu => {
+                    const childLink = newLink(childMenu, 1)
+                    link.children.push(childLink)
+                })
 
-			links.push(newLink({ name: "Logout", icon: "exit_to_app", route: "/logout" }, 0))
+                // Skip container menus (no route) that ended up with no visible children,
+                // otherwise EssentialLink renders a dead clickable item pointing nowhere.
+                if (!link.route && link.children.length === 0) {
+                    return
+                }
 
-			return links
+                links.push(link)
+            })
+
+            links.push(newLink({ name: 'Logout', icon: 'exit_to_app', route: '/logout' }, 0))
+
+            return links
         }
 
-		const newLink = (menu, level) => {
-			
-			return {
-				title: menu.name,
-				level: level,
-				caption: '',
-				icon: menu.icon,
-				route: menu.route,
-				children: []
-			}
-		}
+        const newLink = (menu, level) => {
+
+            return {
+                title: menu.name,
+                level,
+                caption: '',
+                icon: menu.icon,
+                route: menu.route,
+                children: []
+            }
+        }
 
         return {
             user: getUser(),
@@ -126,11 +126,11 @@ export default defineComponent({
             toggleLeftDrawer () {
                 leftDrawerOpen.value = !leftDrawerOpen.value
             },
-			myAccount () {
-				router.push({ name: 'my-account' })
-			},
+            myAccount () {
+                router.push({ name: 'my-account' })
+            },
             handleLinkClick,
-			newLink
+            newLink
         }
     }
 })

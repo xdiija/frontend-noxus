@@ -146,7 +146,7 @@ import menusService from 'src/services/menusService'
 import { useRouter, useRoute } from 'vue-router'
 import ViewHeader from 'components/ViewHeader.vue'
 import notifications from '../utils/notifications'
-import { activeInactive, STATUS } from 'src/constants/statusOptions';
+import { activeInactive, STATUS } from 'src/constants/statusOptions'
 
 const headerProps = {
     title: '',
@@ -200,7 +200,7 @@ export default defineComponent({
             } else {
                 removePermission(menuId, permission)
             }
-        };
+        }
 
         // Parent-level checkboxes drive every child at once. State is derived from the
         // children: all checked -> true, some checked -> null (indeterminate), none -> false.
@@ -212,18 +212,18 @@ export default defineComponent({
             if (checkedCount === 0) return false
             if (checkedCount === menu.children.length) return true
             return null
-        };
+        }
 
         const toggleParentPermission = (menu, permission, isChecked) => {
             menu.children.forEach(
                 child => togglePermission(child.id, permission, isChecked)
             )
-        };
+        }
 
         const isPermissionOnArray = (menuId, permission) => {
             return form.value.permissions.some(
-                    perm => perm.menu_id === menuId && perm.permission === permission
-                )
+                perm => perm.menu_id === menuId && perm.permission === permission
+            )
         }
 
         const isPermissionChecked = (menuId, permission) => {
@@ -231,54 +231,54 @@ export default defineComponent({
                 form.value.permissions.some(
                     (perm) => perm.menu_id === menuId && perm.permission === permission
                 )
-            );
-        };
+            )
+        }
 
         const addPermission = (menuId, permission) => {
-            if ( !isPermissionOnArray(menuId, permission)) {
-                form.value.permissions.push({ menu_id: menuId, permission });
+            if (!isPermissionOnArray(menuId, permission)) {
+                form.value.permissions.push({ menu_id: menuId, permission })
             }
-            if (permission != 'can_view' && !isPermissionOnArray(menuId, 'can_view')) {
-                form.value.permissions.push({ menu_id: menuId, permission: 'can_view' });
+            if (permission !== 'can_view' && !isPermissionOnArray(menuId, 'can_view')) {
+                form.value.permissions.push({ menu_id: menuId, permission: 'can_view' })
             }
-        };
+        }
 
         const removePermission = (menuId, permission) => {
-           form.value.permissions = form.value.permissions.filter(
+            form.value.permissions = form.value.permissions.filter(
                 perm => !(perm.menu_id === menuId && perm.permission === permission)
-            );
-            
+            )
+
             if (permission === 'can_view') {
-                
+
                 form.value.permissions = form.value.permissions.filter(
                     perm => perm.menu_id !== menuId || (perm.permission !== 'can_create' && perm.permission !== 'can_update')
-                );
+                )
             }
-        };
+        }
 
         const permissionsToFrontend = (backendPermissions) => {
             return backendPermissions.flatMap(permission => {
                 return ['can_view', 'can_create', 'can_update']
                     .filter(key => permission[key] === 1)
-                    .map(key => ({ menu_id: permission.menu_id, permission: key }));
-            });
-        };
+                    .map(key => ({ menu_id: permission.menu_id, permission: key }))
+            })
+        }
 
         const permissionsToBackend = (frontendPermissions) => {
-            const groupedPermissions = {};
-            frontendPermissions.forEach(({ menu_id, permission }) => {
-                if (!groupedPermissions[menu_id]) {
-                    groupedPermissions[menu_id] = { menu_id, can_view: 0, can_create: 0, can_update: 0 };
+            const groupedPermissions = {}
+            frontendPermissions.forEach(({ menu_id: menuId, permission }) => {
+                if (!groupedPermissions[menuId]) {
+                    groupedPermissions[menuId] = { menu_id: menuId, can_view: 0, can_create: 0, can_update: 0 }
                 }
-                groupedPermissions[menu_id][permission] = 1;
-            });
-            return Object.values(groupedPermissions);
-        };
+                groupedPermissions[menuId][permission] = 1
+            })
+            return Object.values(groupedPermissions)
+        }
 
         const getMenus = async () => {
             try {
                 const { list } = menusService()
-                const { data } = await list("/getactive")
+                const { data } = await list('/getactive')
                 menus.value = data.data
             } catch (error) {
                 notifyError(error.response.data.message)
@@ -287,13 +287,13 @@ export default defineComponent({
 
         const getRole = async (id) => {
             try {
-                const { data } = await getByID(id, "?show_permissions=1")
-                const roleData = data.data;
+                const { data } = await getByID(id, '?show_permissions=1')
+                const roleData = data.data
                 form.value = {
                     ...roleData,
                     status: roleData.status?.id,
-                    permissions: permissionsToFrontend(roleData.permissions || []),
-                };                
+                    permissions: permissionsToFrontend(roleData.permissions || [])
+                }
             } catch (error) {
                 notifyError(error.response.data.message)
                 router.push({ name: 'roles' })
@@ -324,13 +324,13 @@ export default defineComponent({
             }
         }
 
-        const makePayload = () => {    
+        const makePayload = () => {
             const payload = {
                 name: form.value.name,
                 status: form.value.status,
-                permissions: permissionsToBackend(form.value.permissions),
+                permissions: permissionsToBackend(form.value.permissions)
             }
-            return payload        
+            return payload
         }
 
         return {

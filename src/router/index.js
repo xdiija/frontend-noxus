@@ -5,9 +5,9 @@ import authService from 'src/services/authService'
 import usePermissions from 'src/composables/usePermissions'
 import notifications from 'src/utils/notifications'
 
-let previousRoute = null;
+let previousRoute = null
 export function getPreviousRoute() {
-    return previousRoute;
+    return previousRoute
 }
 
 export default route(function (/* { store, ssrContext } */) {
@@ -23,7 +23,7 @@ export default route(function (/* { store, ssrContext } */) {
 
     Router.beforeEach(async (to, from, next) => {
 
-        previousRoute = from;
+        previousRoute = from
 
         if (to.matched.some(record => record.meta.requiresAuth)) {
             const auth = authService()

@@ -123,19 +123,19 @@ export default defineComponent({
         }
 
         const handleChangeStatus = async (id) => {
-            
-            try {             
+
+            try {
                 $q.dialog({
                     title: 'Confirmação',
                     message: 'Deseja realmente alterar o status do perfil?',
                     cancel: {
                         label: 'Cancelar',
                         color: 'primary',
-                        outline: true 
+                        outline: true
                     },
                     ok: {
                         label: 'Confirmar',
-                        color: 'primary',
+                        color: 'primary'
                     },
                     persistent: true
                 }).onOk(async () => {
@@ -162,11 +162,11 @@ export default defineComponent({
                     cancel: {
                         label: 'Cancelar',
                         color: 'primary',
-                        outline: true 
+                        outline: true
                     },
                     ok: {
                         label: 'Confirmar',
-                        color: 'primary',
+                        color: 'primary'
                     },
                     persistent: true
                 }).onOk(async () => {

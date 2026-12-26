@@ -96,8 +96,7 @@ export default defineComponent({
             },
             {
                 label: 'Rota',
-                field: 'route',
-                field: row => (row.route && row.route != "") ? row.route : '-',
+                field: row => (row.route && row.route !== '') ? row.route : '-',
                 name: 'route',
                 sortable: true,
                 align: 'left'
@@ -111,7 +110,6 @@ export default defineComponent({
             },
             {
                 label: 'Exclusivo Noxus',
-                field: 'exclusive_noxus',
                 field: row => row.exclusive_noxus ? 'Sim' : 'Não',
                 name: 'parent',
                 sortable: true,
@@ -146,19 +144,19 @@ export default defineComponent({
         }
 
         const handleChangeStatus = async (id) => {
-            
-            try {             
+
+            try {
                 $q.dialog({
                     title: 'Confirmação',
                     message: 'Deseja realmente alterar o status do menu?',
                     cancel: {
                         label: 'Cancelar',
                         color: 'primary',
-                        outline: true 
+                        outline: true
                     },
                     ok: {
                         label: 'Confirmar',
-                        color: 'primary',
+                        color: 'primary'
                     },
                     persistent: true
                 }).onOk(async () => {
@@ -185,11 +183,11 @@ export default defineComponent({
                     cancel: {
                         label: 'Cancelar',
                         color: 'primary',
-                        outline: true 
+                        outline: true
                     },
                     ok: {
                         label: 'Confirmar',
-                        color: 'primary',
+                        color: 'primary'
                     },
                     persistent: true
                 }).onOk(async () => {
