@@ -7,7 +7,7 @@
 
 ## Slices
 
-- [ ] **S1** Vitest e `notifyApiError`, usado na troca de status de Perfis, Usuários e Menus - FERR-01, FERR-02, FERR-03, FERR-04, FERR-05
+- [x] **S1** Vitest e `notifyApiError`, usado na troca de status de Perfis, Usuários e Menus - FERR-01, FERR-02, FERR-03, FERR-04, FERR-05
   Where: `package.json` (devDependency `vitest`, script `test`), `vitest.config.js`, `src/utils/apiErrors.js`, `test/unit/apiErrors.test.js`, `src/pages/{Roles,Users,Menus}Page.vue` (`try/catch` dentro do `onOk`)
 - [ ] **S2** `isActive` nas 4 páginas, e Voluntários e Animais no helper - FSTS-01, FSTS-02
   Where: `src/constants/statusOptions.js`, `test/unit/statusOptions.test.js`, `src/pages/{Users,Menus,Roles,Volunteers,Animals}Page.vue`

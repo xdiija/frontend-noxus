@@ -73,5 +73,14 @@ module.exports = {
         'prefer-promise-reject-errors': 'off',
         // allow debugger during development only
         'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off'
-    }
+    },
+
+    overrides: [
+        {
+            // O parser não lê o bundle do Vitest (sintaxe nova demais para ele),
+            // então import/named acusaria describe/it/expect como inexistentes.
+            files: ['test/**/*.js'],
+            rules: { 'import/named': 'off' }
+        }
+    ]
 }

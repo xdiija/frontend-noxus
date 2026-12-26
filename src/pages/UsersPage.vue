@@ -81,6 +81,7 @@ import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
 import ViewHeader from 'components/ViewHeader.vue'
 import notifications from '../utils/notifications'
+import { notifyApiError } from 'src/utils/apiErrors'
 import usePermissions from 'src/composables/usePermissions'
 
 const headerProps = {
@@ -193,30 +194,28 @@ export default defineComponent({
 
         const handleChangeStatus = async (id) => {
 
-            try {
-                $q.dialog({
-                    title: 'Confirmação',
-                    message: 'Deseja realmente alterar o status do usuário?',
-                    cancel: {
-                        label: 'Cancelar',
-                        color: 'primary',
-                        outline: true
-                    },
-                    ok: {
-                        label: 'Confirmar',
-                        color: 'primary'
-                    },
-                    persistent: true
-                }).onOk(async () => {
+            $q.dialog({
+                title: 'Confirmação',
+                message: 'Deseja realmente alterar o status do usuário?',
+                cancel: {
+                    label: 'Cancelar',
+                    color: 'primary',
+                    outline: true
+                },
+                ok: {
+                    label: 'Confirmar',
+                    color: 'primary'
+                },
+                persistent: true
+            }).onOk(async () => {
+                try {
                     await changeStatus(id)
                     notifySuccess('Status alterado com sucesso!')
                     await getUsers()
-                })
-            } catch (error) {
-                Object.keys(error.response.data.errors).forEach(key => {
-                    notifyError(error.response.data.errors[key])
-                })
-            }
+                } catch (error) {
+                    notifyApiError(error, 'Erro ao alterar o status do usuário!')
+                }
+            })
         }
 
         const handleEditUser = (id) => {
