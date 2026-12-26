@@ -19,16 +19,16 @@
 ## Checks
 
 **C1** - Perfis: inativar um perfil com usuários vinculados mostra "Não é possível inativar um perfil com usuários vinculados." e a lista não muda (FSTS-02)
-Proof: browser, com o backend nxb-92 rodando
+Proof: manual - user: "ok funciona" (2026-12-26; agentes não testam no browser, AGENTS.md da raiz)
 
 **C2** - Voluntários: inativar mostra "Inativo" na coluna e o botão passa a "Ativar"; salvar o formulário com o toggle desligado mantém "Inativo" (FSTS-01, FSTS-03)
-Proof: browser, com o backend nxb-92 rodando
+Proof: manual - user: "ok funciona" (2026-12-26; agentes não testam no browser, AGENTS.md da raiz)
 
 **C3** - Minha Conta: senha antiga errada mostra "Senha antiga incorreta!" (FERR-08)
-Proof: browser, com o backend nxb-92 rodando
+Proof: manual - user: "ok funciona" (2026-12-26; agentes não testam no browser, AGENTS.md da raiz)
 
 ## Handoff
 
 **Settled mid-build:** none
 **Dispatched:** none
-**Walked:** none
+**Walked:** 2026-12-26 - o usuário testou C1, C2 e C3 na tela, com o backend nxb-92 rodando e o banco de dev migrado: "ok funciona". Antes disso, o agente viu no browser o login de usuário inativo mostrar "Usuário inativo. Contate o administrador." (FERR-07); a partir daí a regra da raiz proíbe teste no browser.
