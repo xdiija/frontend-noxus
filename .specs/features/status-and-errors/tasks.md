@@ -30,5 +30,5 @@ Proof: walk - testado pelo usuário: "ok funciona" (agentes não testam no brows
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier at 8c708088e12bea83135c2bad2c2377974a8c8b55 (2026-12-26)
 **Walked:** 2026-12-26 - o usuário testou C1, C2 e C3 na tela, com o backend nxb-92 rodando e o banco de dev migrado: "ok funciona". Antes disso, o agente viu no browser o login de usuário inativo mostrar "Usuário inativo. Contate o administrador." (FERR-07); a partir daí a regra da raiz proíbe teste no browser.
